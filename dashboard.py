@@ -5,7 +5,10 @@ Run: streamlit run dashboard.py
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import streamlit as st
+try:
+    import streamlit as st
+except ImportError as _e:  # dashboard UI only
+    raise SystemExit('dashboard.py needs streamlit: pip install streamlit plotly') from _e
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
@@ -182,7 +185,7 @@ AV_KEY = os.getenv("ALPHA_VANTAGE_KEY", "")
 @st.cache_data(ttl=60, show_spinner=False)
 def get_alpaca_account():
     try:
-        import alpaca_trade_api as tradeapi
+        import alpaca_compat as tradeapi
         api = tradeapi.REST(config.ALPACA_API_KEY, config.ALPACA_SECRET_KEY,
                             config.ALPACA_BASE_URL, api_version="v2")
         acct = api.get_account()
@@ -200,7 +203,7 @@ def get_alpaca_account():
 @st.cache_data(ttl=60, show_spinner=False)
 def get_alpaca_positions():
     try:
-        import alpaca_trade_api as tradeapi
+        import alpaca_compat as tradeapi
         api = tradeapi.REST(config.ALPACA_API_KEY, config.ALPACA_SECRET_KEY,
                             config.ALPACA_BASE_URL, api_version="v2")
         positions = api.list_positions()
@@ -222,7 +225,7 @@ def get_alpaca_positions():
 @st.cache_data(ttl=60, show_spinner=False)
 def get_market_status():
     try:
-        import alpaca_trade_api as tradeapi
+        import alpaca_compat as tradeapi
         api = tradeapi.REST(config.ALPACA_API_KEY, config.ALPACA_SECRET_KEY,
                             config.ALPACA_BASE_URL, api_version="v2")
         clock = api.get_clock()
@@ -240,7 +243,7 @@ _PERIOD_DAYS = {"1mo":35,"3mo":100,"6mo":190,"1y":375,"2y":750}
 
 
 def _alpaca_api():
-    import alpaca_trade_api as tradeapi
+    import alpaca_compat as tradeapi
     return tradeapi.REST(config.ALPACA_API_KEY, config.ALPACA_SECRET_KEY,
                          config.ALPACA_BASE_URL, api_version="v2")
 

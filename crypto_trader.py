@@ -9,7 +9,7 @@ import json
 from datetime import datetime, timedelta
 from typing import Optional
 
-import alpaca_trade_api as tradeapi
+import alpaca_compat as tradeapi
 import pandas as pd
 from loguru import logger
 

@@ -8,7 +8,10 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 from loguru import logger
-from mistralai import Mistral
+try:
+    from mistralai import Mistral
+except ImportError:  # optional; needed only to run the Mistral agent
+    Mistral = None
 from dotenv import load_dotenv
 
 load_dotenv()

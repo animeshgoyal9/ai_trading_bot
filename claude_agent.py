@@ -2,7 +2,10 @@
 Claude AI Trading Agent
 Uses Claude's reasoning to decide when to trade
 """
-import anthropic
+try:
+    import anthropic
+except ImportError:  # optional; needed only to run the Claude agent
+    anthropic = None
 import json
 from datetime import datetime
 from loguru import logger

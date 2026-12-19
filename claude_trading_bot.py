@@ -2,7 +2,7 @@
 Claude-Powered Trading Bot
 Uses Claude AI agent to make intelligent trading decisions
 """
-import alpaca_trade_api as tradeapi
+import alpaca_compat as tradeapi
 from datetime import datetime, timedelta
 import pytz
 import numpy as np

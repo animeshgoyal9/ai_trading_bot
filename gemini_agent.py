@@ -5,7 +5,10 @@ Uses Google's Gemini to make intelligent trading decisions
 import json
 from datetime import datetime
 from loguru import logger
-from google import genai
+try:
+    from google import genai
+except ImportError:  # optional; needed only to run the Gemini agent
+    genai = None
 import config
 
 
