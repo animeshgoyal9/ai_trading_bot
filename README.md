@@ -225,3 +225,23 @@ ai_trading_bot/
 ## Disclaimer
 
 This is an educational project. It trades paper (fake) money by default. Past performance does not guarantee future results. Do not use this with real money without fully understanding the risks.
+
+## Status & honest evaluation (Dec 2026)
+
+- **Paper trading only.** Default Alpaca endpoint is the paper API; no live
+  performance is claimed anywhere in this repo.
+- **No backtest returns are advertised.** `backtesting.py` exists for
+  strategy sanity checks; any numbers it prints are in-sample, survivorship-
+  biased (today's watchlist), and exclude slippage/fees unless configured.
+  Treat them as debugging output, not expected returns.
+- **Lookahead controls in the backtester:** earnings adjustments use only
+  reports dated on/before the trade date (within 60 days); news sentiment
+  uses only articles from the 7 days before the trade date. The
+  `future_return` column in `feature_engineering.py` is a training label,
+  excluded from the feature list.
+- **Known gaps:** no test suite yet; 23 top-level scripts with overlapping
+  agents (Mistral/Claude/Gemini) that should be consolidated; LLM
+  BUY/SELL/HOLD decisions are not reproducible run-to-run, so backtests of
+  the rule-based signal do not validate the LLM layer.
+- Secrets are read from environment variables (`.env`, gitignored);
+  `.env.example` documents the required keys.
