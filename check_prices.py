@@ -6,7 +6,7 @@ Shows what prices the trading bot sees from Alpaca
 import sys
 sys.path.insert(0, '/Users/animeshgoyal/Downloads/ai_trading_bot/trading/lib/python3.11/site-packages')
 
-import alpaca_trade_api as tradeapi
+import alpaca_compat as tradeapi
 from datetime import datetime
 import config
 

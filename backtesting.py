@@ -20,7 +20,7 @@ from datetime import datetime, timedelta
 from ta.trend import SMAIndicator, EMAIndicator, MACD, ADXIndicator
 from ta.momentum import RSIIndicator
 from ta.volatility import BollingerBands, AverageTrueRange
-import alpaca_trade_api as tradeapi
+import alpaca_compat as tradeapi
 from dotenv import load_dotenv
 import os
 load_dotenv()
